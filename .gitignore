@@ -1,5 +1,10 @@
 .env
 whitelist.json
+bot_data.db
+log.out
+stop.sh
+nohup.out
+*.tmp
 
 # Byte-compiled / optimized / DLL files
 __pycache__/

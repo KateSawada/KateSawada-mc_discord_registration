@@ -35,6 +35,49 @@ Settings > OAuth2 > URL Generator から Scopes に `bot` を選択し，Bot Per
 ln -s /path/to/this_dir/whitelist.json /path/to/server_dir/whitelist.json
 ```
 
+# 環境構築
+uv がインストールされていることを前提とする．
+
+1. 依存関係をインストールする
+```bash
+uv sync
+```
+
+2. 環境変数ファイルを作成する
+```bash
+cp .env.example .env
+```
+
+3. `.env` を編集して最低限以下を設定する
+- `DISCORD_TOKEN` : Discord Developer Portalで取得したBotトークン
+- `ADMIN_DISCORD_ID` : 管理者Discord ID（複数はカンマ区切り）
+
+4. 実行スクリプトに実行権限を付与する（初回のみ）
+```bash
+chmod +x run.sh
+```
+
+
+# 実行 & 停止
+
+Botは `run.sh` でバックグラウンド起動する．
+
+## 起動
+```bash
+./run.sh
+```
+
+- ログは `log.out` に出力される
+- `log.out` は常に最大100行で維持される
+- 起動時のPIDに対応する `stop.sh` が自動生成される
+
+## 停止
+```bash
+./stop.sh
+```
+
+`stop.sh` は `run.sh` 実行時に毎回再生成され，対象PIDが起動していなければエラーメッセージを表示する．
+
 # sqlite3のデータベース定義
 
 - `guilds` テーブル: Botが参加しているサーバーの情報を保存するテーブル．
